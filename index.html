@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily Architectural Digest</title>
+<meta name="description" content="A short morning digest of the most important architecture, design and structural news, refreshed every day by 7:00 (Jerusalem time).">
+<meta property="og:title" content="Good morning, dear architect!">
+<meta property="og:description" content="Today's architecture, design and structural news in one short read.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Single light sand theme on every device. Layout: a drawing title block opens the sheet; groups follow as one column on phones, two on laptops. */
+:root{
+  --bg:#F1EADD; --surface:#F8F4EC; --fg:#1F1B16; --muted:#6A6052; --line:#DCD1BF; --accent:#2B4ACB; color-scheme:light;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Public Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px;display:flex;flex-direction:column;gap:40px}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.mast{display:flex;flex-direction:column;gap:20px}
+.mast h1{font:700 clamp(30px,6vw,52px)/1.02 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.mast .date{font:500 15px/1.4 var(--body);color:var(--muted);margin:0}
+.block{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--fg);font-family:var(--mono)}
+.block div{padding:8px 10px;border-left:1px solid var(--fg);display:flex;flex-direction:column;gap:2px;min-width:0}
+.block div:first-child{border-left:0}
+.block span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.block b{font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+nav a{text-decoration:none;color:var(--muted);padding-block:6px}
+nav a:hover{color:var(--accent)}
+.group{display:flex;flex-direction:column;gap:20px;scroll-margin-top:16px}
+.ghead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--fg);padding-bottom:8px}
+.ghead h2{font:600 22px/1.1 var(--display);margin:0;letter-spacing:-.01em}
+.count{font:400 13px/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr;gap:32px 28px}
+@media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.thumb{display:block;aspect-ratio:3/2;max-width:100%;overflow:hidden;background:var(--line);border-radius:3px}
+.thumb img,.noimg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.card:hover .thumb img{transform:scale(1.025)}
+.meta{display:flex;gap:6px;font:400 12px/1 var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.meta .src{color:var(--accent);font-weight:500}
+.card h3{font:600 19px/1.28 var(--display);margin:0;letter-spacing:-.005em;text-wrap:balance}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.sum{margin:0;color:var(--fg);opacity:.86;max-width:62ch}
+.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px;max-width:62ch}
+.pts li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:1px;background:var(--accent)}
+.meta .bm{margin-left:auto;margin-top:-8px;margin-bottom:-8px;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.meta .bm[hidden]{display:none}
+.meta .sh{margin-left:auto;margin-top:-8px;margin-bottom:-8px;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.meta .sh+.bm{margin-left:0}
+.meta .sh svg{fill:none;stroke:currentColor;stroke-width:1.4}
+.meta .sh svg circle{fill:currentColor;stroke:none}
+.meta .sh:hover,.meta .sh[aria-expanded="true"]{color:var(--accent);background:var(--line)}
+#sharemenu{position:fixed;z-index:21;background:var(--surface);border:1px solid var(--fg);display:flex;flex-direction:column;min-width:200px;box-shadow:0 6px 24px rgba(31,27,22,.16)}
+#sharemenu[hidden]{display:none}
+#sharemenu a,#sharemenu button{all:unset;cursor:pointer;font:500 14px/1 var(--body);padding:14px 16px;color:var(--fg);display:flex;align-items:center;gap:10px}
+#sharemenu a+button,#sharemenu button+button{border-top:1px solid var(--line)}
+#sharemenu a:hover,#sharemenu button:hover,#sharemenu a:focus-visible,#sharemenu button:focus-visible{background:var(--line)}
+#sharemenu .done{color:var(--accent)}
+.meta .bm svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.meta .bm:hover{color:var(--accent);background:var(--line)}
+.meta .bm[aria-pressed="true"]{color:var(--accent)}
+.meta .bm[aria-pressed="true"] svg{fill:currentColor}
+.meta{align-items:center}
+#bookmarks .list{display:flex;flex-direction:column;gap:0}
+.bk{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:start;padding-block:14px;border-bottom:1px solid var(--line)}
+.bk img,.bk .ph{width:96px;aspect-ratio:3/2;object-fit:cover;border-radius:3px;background:var(--line);display:block;max-width:100%}
+.bk .body{min-width:0;display:flex;flex-direction:column;gap:4px}
+.bk h3{font:600 16px/1.3 var(--display);margin:0}
+.bk h3 a{text-decoration:none}
+.bk h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.bk p{margin:0;font-size:14px;color:var(--muted)}
+.bk details{font-size:14px;color:var(--muted)}
+.bk summary{cursor:pointer;font:500 12px/1.8 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.bk details ul{margin:4px 0 0;padding-left:18px}
+.bk .rm{border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px/1 var(--mono);padding:8px 10px;border-radius:3px;cursor:pointer}
+.bk .acts{display:flex;flex-direction:column;gap:8px}
+@media (max-width:480px){.bk .acts{grid-column:2;flex-direction:row}}
+.bk .rm:hover{color:var(--fg);border-color:var(--muted)}
+.empty{color:var(--muted);margin:0;font-size:15px}
+.note{font:400 12px/1.5 var(--mono);color:var(--muted);margin:0}
+@media (max-width:480px){.bk{grid-template-columns:72px 1fr}.bk img,.bk .ph{width:72px}}
+.why{margin:0;max-width:62ch;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:2px}
+.why b{font:500 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;border-top:1px solid var(--line);padding-top:10px;max-width:62ch}
+.facts div{display:contents}
+.facts dt{font:500 11px/1.9 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:0;font-size:14.5px;line-height:1.5;min-width:0}
+.meta .new{background:var(--accent);color:var(--bg);font-weight:500;padding:3px 6px 2px;border-radius:2px;letter-spacing:.06em}
+.meta .new[hidden]{display:none}
+.meta .rt{white-space:nowrap}
+.term{all:unset;cursor:help;border-bottom:1px dotted currentColor;text-decoration:none}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#tip{position:fixed;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--fg);color:var(--bg);font:400 14px/1.45 var(--body);padding:10px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(31,27,22,.18)}
+#tip b{display:block;font:500 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+#tip[hidden]{display:none}
+.picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:500 13px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.picker select{font:500 14px/1.2 var(--mono);color:var(--fg);background:var(--surface);border:1px solid var(--fg);border-radius:0;padding:8px 30px 8px 10px;max-width:100%;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--fg) 50%),linear-gradient(135deg,var(--fg) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.picker select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.picker button{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--accent);background:transparent;border:0;padding:8px 0;cursor:pointer}
+.picker button[hidden]{display:none}
+.banner{margin:0;font:400 13px/1.5 var(--mono);color:var(--muted);border:1px dashed var(--muted);padding:10px 12px}
+#past{display:flex;flex-direction:column;gap:40px}
+#today{display:flex;flex-direction:column;gap:40px}
+.revit{border:1px solid var(--fg);padding:16px 18px;display:flex;flex-direction:column;gap:8px;background:var(--surface);scroll-margin-top:16px}
+.rv-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.rv-head h2{font:600 18px/1.1 var(--display);margin:0}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.revit h3{font:600 17px/1.3 var(--display);margin:0}
+.revit h3 a{text-decoration:none}
+.revit h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.rv-art{display:flex;flex-direction:column;gap:8px}
+.rv-tip{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.revit p{margin:0;max-width:66ch}
+.recap{display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.rclist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rc{display:grid;grid-template-columns:120px 1fr;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);align-items:start}
+.rc img,.rc .ph{width:120px;aspect-ratio:3/2;object-fit:cover;border-radius:3px;background:var(--line);display:block;max-width:100%}
+.rc .body{min-width:0;display:flex;flex-direction:column;gap:6px}
+.rc h3{font:600 17px/1.3 var(--display);margin:0}
+.rc h3 a{text-decoration:none}
+.rc h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.rc p{margin:0;font-size:15px;color:var(--muted)}
+@media (max-width:480px){.rc{grid-template-columns:84px 1fr;gap:12px}.rc img,.rc .ph{width:84px}}
+#digest{display:flex;flex-direction:column;gap:40px}
+.greet{display:flex;flex-direction:column;gap:6px;border-left:2px solid var(--accent);padding-left:14px;max-width:60ch}
+.greet p{margin:0}
+.hello{font:600 18px/1.3 var(--display);color:var(--fg)}
+.aff{font:400 16px/1.5 var(--body);color:var(--muted);font-style:italic}
+.bkview .greet{display:none}
+.more{font:500 13px/1 var(--mono);color:var(--accent);text-decoration:none;align-self:flex-start;padding-block:4px}
+.more:hover{text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid var(--line);padding-top:16px;font:400 12px/1.7 var(--mono);color:var(--muted)}
+footer p{margin:0}
+@media (max-width:480px){.block{grid-template-columns:1fr 1fr}.block div:nth-child(3){border-left:0}.block div:nth-child(n+3){border-top:1px solid var(--fg)}}
+@media (prefers-reduced-motion:reduce){.thumb img{transition:none}.card:hover .thumb img{transform:none}html{scroll-behavior:auto}}
+body{margin:0}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.credit{margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <p class="kicker">Daily Architectural Digest</p>
+    <h1>Good morning, dear architect!</h1>
+    <div class="greet"><p class="aff">You don&#x27;t need to have it all figured out. One good decision today is enough.</p></div>
+    <p class="date" id="datelabel">Thursday, 3 December 2026</p>
+    <div class="block" role="group" aria-label="Edition details">
+      <div><span>Sheet</span><b id="blksheet">03.12.26</b></div>
+      <div><span>Articles</span><b id="blkcount">11</b></div>
+      <div><span>Sources</span><b id="blksrc">04</b></div>
+      <div><span>Full read</span><b id="blkread">~32 min</b></div>
+    </div>
+    <div class="picker"><label for="day">Edition</label><select id="day"><option value="2026-12-03">Today</option></select><button type="button" id="backtoday" hidden>Back to today</button></div>
+    <nav aria-label="Sections"><a href="#architecture">Architecture</a><a href="#design">Design</a><a href="#structural">Structural</a><a href="#revit-corner">Revit corner</a></nav>
+  </header>
+<div id="digest">
+<div id="today">
+
+<section class="group" id="architecture">
+  <header class="ghead"><h2>Architecture</h2><span class="count">06</span></header>
+  <div class="grid"><article class="card" data-key="0a4002c04e1c95b3" data-pub="2026-12-02T22:31:12+00:00">
+  <a class="thumb" href="https://www.dezeen.com/2026/12/02/herzog-de-meuron-the-memphis-art-museum-tennesseee/" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://static-2026.dezeen.com/uploads/2026/12/memphis-art-museum-tennessee-herzog-meuron_dezeen_2364_sq-1.jpg" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">Dezeen</span><span class="dot">·</span><time datetime="2026-12-02T22:31:12+00:00">Thu 00:31</time><span class="dot">·</span><span class="rt">4 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.dezeen.com/2026/12/02/herzog-de-meuron-the-memphis-art-museum-tennesseee/" data-title="Herzog &amp; de Meuron completes bluff-informed Memphis Art Museum"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.dezeen.com/2026/12/02/herzog-de-meuron-the-memphis-art-museum-tennesseee/" target="_blank" rel="noopener">Herzog &amp; de Meuron completes bluff-informed Memphis Art Museum</a></h3>
+  <p class="sum gl">Herzog &amp; de Meuron has completed the new Memphis Art Museum on the Mississippi riverfront, clad in slim sandy brick. A wide base recreates the river&#x27;s bluffs, with a gallery pavilion on top around a central courtyard.</p>
+  <p class="why gl"><b>Why it matters</b> A clear example of a big civic building built from a reading of local landscape.</p>
+  <dl class="facts gl"><div><dt>Architect</dt><dd>Herzog &amp; de Meuron</dd></div><div><dt>Location</dt><dd>Memphis, Tennessee, USA</dd></div><div><dt>Material</dt><dd>Brick</dd></div></dl>
+  <ul class="pts gl"><li>A trapezoidal base acts as a &quot;reconstituted bluff&quot; holding parking, storage and loading</li><li>Galleries wrap the perimeter of the upper volume around a courtyard that drops to a communal stair</li><li>Built on the former site of a parking garage and fire station; opens 6 December</li></ul>
+  <a class="more" href="https://www.dezeen.com/2026/12/02/herzog-de-meuron-the-memphis-art-museum-tennesseee/" target="_blank" rel="noopener">Read on dezeen.com <span aria-hidden="true">↗</span></a>
+</article><article class="card" data-key="b861842f07cf7aa3" data-pub="2026-12-02T19:10:39+00:00">
+  <a class="thumb" href="https://www.designboom.com/architecture/plp-architectures-maritime-inspired-facade-shapes-nyks-new-tokyo-headquarters/" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://www.designboom.com/twitterimages/uploads/2026/12/plp-architecture-nyk-tokyo-headquarters-designboom-1200-1.jpg" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">designboom</span><span class="dot">·</span><time datetime="2026-12-02T19:10:39+00:00">Wed 21:10</time><span class="dot">·</span><span class="rt">3 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.designboom.com/architecture/plp-architectures-maritime-inspired-facade-shapes-nyks-new-tokyo-headquarters/" data-title="PLP Architecture&#x27;s ship-inspired facade shapes NYK&#x27;s new Tokyo headquarters"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.designboom.com/architecture/plp-architectures-maritime-inspired-facade-shapes-nyks-new-tokyo-headquarters/" target="_blank" rel="noopener">PLP Architecture&#x27;s ship-inspired facade shapes NYK&#x27;s new Tokyo headquarters</a></h3>
+  <p class="sum gl">PLP Architecture designed the new 19-storey headquarters of shipping group NYK in Tokyo&#x27;s Marunouchi, between Tokyo Station and the Imperial Palace. Its serrated &quot;Miyoshi&quot; facade, named after the Japanese word for a ship&#x27;s bow, evokes vessels cutting through waves.</p>
+  <p class="why gl"><b>Why it matters</b> A neat case of turning a client&#x27;s identity into a rigorous, modular facade system.</p>
+  <dl class="facts gl"><div><dt>Architect</dt><dd>PLP Architecture</dd></div><div><dt>Location</dt><dd>Tokyo, Japan</dd></div><div><dt>Material</dt><dd>Glass, anodised aluminium, stone</dd></div></dl>
+  <ul class="pts gl"><li>9.6 m structural bays with glazing, full-height anodised aluminium fins and triangular panels</li><li>At street level, a serrated stone soffit runs from lobby ceiling to exterior walls</li><li>Stands on the site of NYK&#x27;s first headquarters from 1923</li></ul>
+  <a class="more" href="https://www.designboom.com/architecture/plp-architectures-maritime-inspired-facade-shapes-nyks-new-tokyo-headquarters/" target="_blank" rel="noopener">Read on designboom.com <span aria-hidden="true">↗</span></a>
+</article><article class="card" data-key="60707b723dd18b6d" data-pub="2026-12-02T03:00:00+00:00">
+  <a class="thumb" href="https://www.archdaily.com/1189543/seoul-childrens-grand-park-art-center-1-plus-a-architects" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://images.adsttc.com/media/images/6b0e/e5e4/3a16/4b00/0109/3e98/large_jpg/Bae_Jihun_22_front_elevation.jpg?1796138618" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">ArchDaily</span><span class="dot">·</span><time datetime="2026-12-02T03:00:00+00:00">Wed 05:00</time><span class="dot">·</span><span class="rt">1 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.archdaily.com/1189543/seoul-childrens-grand-park-art-center-1-plus-a-architects" data-title="Seoul Children&#x27;s Grand Park Art Center / 1+A Architects"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.archdaily.com/1189543/seoul-childrens-grand-park-art-center-1-plus-a-architects" target="_blank" rel="noopener">Seoul Children&#x27;s Grand Park Art Center / 1+A Architects</a></h3>
+  <p class="sum gl">1+A Architects turned a former animal theatre in Seoul Children&#x27;s Grand Park into an art centre with a performance hall for children and families. The 2001 building was structurally sound but no longer fit changing views on animal welfare.</p>
+  <p class="why gl"><b>Why it matters</b> Adaptive reuse driven by changing values, not by a failing structure.</p>
+  <dl class="facts gl"><div><dt>Architect</dt><dd>1+A Architects</dd></div><div><dt>Location</dt><dd>Seoul, South Korea</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Size</dt><dd>2,122 m²</dd></div></dl>
+  <ul class="pts gl"><li>Converts a 2,122 m² building constructed in 2001</li><li>Centred on a performance hall for children and families</li><li>Completed in 2026 in Gwangjin-gu, Seoul</li></ul>
+  <a class="more" href="https://www.archdaily.com/1189543/seoul-childrens-grand-park-art-center-1-plus-a-architects" target="_blank" rel="noopener">Read on archdaily.com <span aria-hidden="true">↗</span></a>
+</article><article class="card" data-key="ca88798b7872e240" data-pub="2026-12-02T11:30:00+00:00">
+  <a class="thumb" href="https://www.dezeen.com/2026/12/02/grimshaw-oman-botanic-gardens/" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://static-2026.dezeen.com/uploads/2026/12/oman-botanical-gardens-grimshaw-architecture-public-ecological-destination-arup_dezeen_1704_hero.jpg" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">Dezeen</span><span class="dot">·</span><time datetime="2026-12-02T11:30:00+00:00">Wed 13:30</time><span class="dot">·</span><span class="rt">3 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.dezeen.com/2026/12/02/grimshaw-oman-botanic-gardens/" data-title="Grimshaw expands biome-building legacy with Oman Botanic Garden"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.dezeen.com/2026/12/02/grimshaw-oman-botanic-gardens/" target="_blank" rel="noopener">Grimshaw expands biome-building legacy with Oman Botanic Garden</a></h3>
+  <p class="sum gl">Grimshaw and Arup&#x27;s Oman Botanic Garden recreates eight Omani habitats across 496 hectares at the foot of the Al Hajar Mountains. Two crescent-shaped biome greenhouses recall Grimshaw&#x27;s Eden Project.</p>
+  <p class="why gl"><b>Why it matters</b> A huge landscape-led project where buildings serve conservation and biodiversity.</p>
+  <dl class="facts gl"><div><dt>Architect</dt><dd>Grimshaw with Arup</dd></div><div><dt>Location</dt><dd>Al Hajar Mountains, Oman</dd></div><div><dt>Size</dt><dd>496 hectares</dd></div></dl>
+  <ul class="pts gl"><li>Eight distinct Omani habitats over 496 hectares</li><li>Showcases nearly 1,500 native plant species</li><li>Opens officially on 10 December after more than 20 years in the making</li></ul>
+  <a class="more" href="https://www.dezeen.com/2026/12/02/grimshaw-oman-botanic-gardens/" target="_blank" rel="noopener">Read on dezeen.com <span aria-hidden="true">↗</span></a>
+</article><article class="card" data-key="c0e5c194143b7319" data-pub="2026-12-02T10:00:00+00:00">
+  <a class="thumb" href="https://www.archdaily.com/1187921/bessenhof-vlot-architecten" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://images.adsttc.com/media/images/6ae6/21fa/bfbd/4c00/01ee/5e36/large_jpg/3.260825_Leiden_VLOT_Anna-Odulinska-6.jpg?1793466893" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">ArchDaily</span><span class="dot">·</span><time datetime="2026-12-02T10:00:00+00:00">Wed 12:00</time><span class="dot">·</span><span class="rt">1 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.archdaily.com/1187921/bessenhof-vlot-architecten" data-title="Bessenhof / VLOT architecten"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.archdaily.com/1187921/bessenhof-vlot-architecten" target="_blank" rel="noopener">Bessenhof / VLOT architecten</a></h3>
+  <p class="sum gl">VLOT architecten designed Bessenhof, 75 temporary timber homes in Leiden on the site of a former fire station, built for up to 15 years. About 150 Ukrainian refugees will live there first, before the homes pass to a local housing corporation.</p>
+  <p class="why gl"><b>Why it matters</b> A smart model for housing that serves an urgent need now and the wider shortage later.</p>
+  <dl class="facts gl"><div><dt>Architect</dt><dd>VLOT architecten</dd></div><div><dt>Location</dt><dd>Leiden, Netherlands</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Size</dt><dd>3,500 m²</dd></div><div><dt>Material</dt><dd>Wood</dd></div></dl>
+  <ul class="pts gl"><li>75 homes, about 3,500 m², completed in 2025</li><li>Built with HDO groep after a 2024 municipal tender</li><li>Designed for a lifespan of up to 15 years</li></ul>
+  <a class="more" href="https://www.archdaily.com/1187921/bessenhof-vlot-architecten" target="_blank" rel="noopener">Read on archdaily.com <span aria-hidden="true">↗</span></a>
+</article><article class="card" data-key="d31d3ca149958630" data-pub="2026-12-02T11:00:00+00:00">
+  <a class="thumb" href="https://www.archdaily.com/1013370/fraganter-youth-hut-imgang-architekten" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://images.adsttc.com/media/images/65cd/2bae/b451/ce1c/094e/bddc/large_jpg/fraganter-youth-hut-imgang-architekten_11.jpg?1707944902" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">ArchDaily</span><span class="dot">·</span><time datetime="2026-12-02T11:00:00+00:00">Wed 13:00</time><span class="dot">·</span><span class="rt">1 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.archdaily.com/1013370/fraganter-youth-hut-imgang-architekten" data-title="Fraganter Youth Hut / Imgang Architekten"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.archdaily.com/1013370/fraganter-youth-hut-imgang-architekten" target="_blank" rel="noopener">Fraganter Youth Hut / Imgang Architekten</a></h3>
+  <p class="sum gl">Imgang Architekten renovated and extended the Fraganter youth hut of the Austrian Alpine Club at about 1,800 metres in the Goldberg group. The hut hosts courses for children and teenagers, with a new single-storey addition.</p>
+  <p class="why gl"><b>Why it matters</b> A modest alpine project that shows care for community and remote construction.</p>
+  <dl class="facts gl"><div><dt>Architect</dt><dd>Imgang Architekten</dd></div><div><dt>Location</dt><dd>Flattach, Austria</dd></div><div><dt>Year</dt><dd>2023</dd></div><div><dt>Size</dt><dd>555 m²</dd></div></dl>
+  <ul class="pts gl"><li>Renovation plus a new single-storey extension</li><li>Located at about 1,800 m altitude</li><li>About 555 m², completed in 2023</li></ul>
+  <a class="more" href="https://www.archdaily.com/1013370/fraganter-youth-hut-imgang-architekten" target="_blank" rel="noopener">Read on archdaily.com <span aria-hidden="true">↗</span></a>
+</article></div>
+</section>
+<section class="group" id="design">
+  <header class="ghead"><h2>Design</h2><span class="count">02</span></header>
+  <div class="grid"><article class="card" data-key="11779b4c00115344" data-pub="2026-12-02T11:00:27+00:00">
+  <a class="thumb" href="https://www.designboom.com/design/designart-tokyo-2026/" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://www.designboom.com/twitterimages/uploads/2026/11/designart-tokyo-2026-designboom-facebook.jpg" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">designboom</span><span class="dot">·</span><time datetime="2026-12-02T11:00:27+00:00">Wed 13:00</time><span class="dot">·</span><span class="rt">7 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.designboom.com/design/designart-tokyo-2026/" data-title="wind chimes, bone conduction robots and dozens more installations headline DESIGNART TOKYO"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.designboom.com/design/designart-tokyo-2026/" target="_blank" rel="noopener">wind chimes, bone conduction robots and dozens more installations headline DESIGNART TOKYO</a></h3>
+  <p class="sum gl">DESIGNART TOKYO&#x27;s 10th edition moved to Ginza and Yurakucho, taking over the decommissioned KK Line elevated expressway as a 4,000 m² open-air venue. Under the theme Resonance, it features wind chimes, kinetic works and sensory robots.</p>
+  <p class="why gl"><b>Why it matters</b> A great example of temporary reuse of urban infrastructure as public space.</p>
+  
+  <ul class="pts gl"><li>The former KK Line expressway becomes an exhibition trail called AUTOBAHN</li><li>Wind chime installations hang under former tollgates</li><li>Focus on material experiments and the value of imperfection</li></ul>
+  <a class="more" href="https://www.designboom.com/design/designart-tokyo-2026/" target="_blank" rel="noopener">Read on designboom.com <span aria-hidden="true">↗</span></a>
+</article><article class="card" data-key="ffbbb328a09d4b09" data-pub="2026-12-02T14:56:39+00:00">
+  <a class="thumb" href="https://www.designboom.com/architecture/ale-estudio-casa-ricardos-madrid-apartment-twin-bedrooms/" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://www.designboom.com/twitterimages/uploads/2026/12/ale-estudio-casa-ricardos-madrid-apartment-twin-bedrooms3.jpg" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">designboom</span><span class="dot">·</span><time datetime="2026-12-02T14:56:39+00:00">Wed 16:56</time><span class="dot">·</span><span class="rt">3 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.designboom.com/architecture/ale-estudio-casa-ricardos-madrid-apartment-twin-bedrooms/" data-title="electric blue punctuates ale estudio’s madrid apartment with two equal bedrooms"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.designboom.com/architecture/ale-estudio-casa-ricardos-madrid-apartment-twin-bedrooms/" target="_blank" rel="noopener">electric blue punctuates ale estudio’s madrid apartment with two equal bedrooms</a></h3>
+  <p class="sum gl">ALE ESTUDIO redesigned a 97 m² apartment in Madrid&#x27;s Carabanchel with two equal bedrooms instead of a master and a spare room. Each room has its own desk, so the couple can share or separate as their routines change.</p>
+  <p class="why gl"><b>Why it matters</b> A fresh challenge to the usual bedroom hierarchy in housing plans.</p>
+  <dl class="facts gl"><div><dt>Architect</dt><dd>ALE ESTUDIO</dd></div><div><dt>Location</dt><dd>Madrid, Spain</dd></div><div><dt>Size</dt><dd>97 m²</dd></div><div><dt>Material</dt><dd>Plywood</dd></div></dl>
+  <ul class="pts gl"><li>The original plan was rotated 90 degrees to link living spaces with the street</li><li>The cooler inward room suits summer, the warmer street room suits winter</li><li>Plywood wardrobes with a connecting door and electric blue accents</li></ul>
+  <a class="more" href="https://www.designboom.com/architecture/ale-estudio-casa-ricardos-madrid-apartment-twin-bedrooms/" target="_blank" rel="noopener">Read on designboom.com <span aria-hidden="true">↗</span></a>
+</article></div>
+</section>
+<section class="group" id="structural">
+  <header class="ghead"><h2>Structural</h2><span class="count">03</span></header>
+  <div class="grid"><article class="card" data-key="5c600a682818af0c" data-pub="2026-12-02T09:30:00+00:00">
+  <a class="thumb" href="https://www.archdaily.com/1189622/carlo-scarpa-and-carlo-maschietto-expressive-forms-and-structural-forces" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://images.adsttc.com/media/images/6b0f/f57a/c1e6/c900/01d6/39d8/large_jpg/828391420_1631052019032252_6635638304399912533_n_copy.jpg?1796208001" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">ArchDaily</span><span class="dot">·</span><time datetime="2026-12-02T09:30:00+00:00">Wed 11:30</time><span class="dot">·</span><span class="rt">1 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.archdaily.com/1189622/carlo-scarpa-and-carlo-maschietto-expressive-forms-and-structural-forces" data-title="Carlo Scarpa and Carlo Maschietto: Expressive Forms and Structural Forces"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.archdaily.com/1189622/carlo-scarpa-and-carlo-maschietto-expressive-forms-and-structural-forces" target="_blank" rel="noopener">Carlo Scarpa and Carlo Maschietto: Expressive Forms and Structural Forces</a></h3>
+  <p class="sum gl">A new book examines the collaboration between Carlo Scarpa and structural engineer Carlo Maschietto. It shows how structural thinking and architectural imagination shaped Castelvecchio, Villa Ottolenghi, the Venezuelan Pavilion and the Brion Memorial.</p>
+  <p class="why gl"><b>Why it matters</b> A reminder that Scarpa&#x27;s famous details rest on close teamwork with an engineer.</p>
+  
+  <ul class="pts gl"><li>Written jointly by an architect and an engineer</li><li>Combines analysis, structural interpretation, rare drawings and photography</li><li>Covers four key Scarpa works including the Brion Memorial</li></ul>
+  <a class="more" href="https://www.archdaily.com/1189622/carlo-scarpa-and-carlo-maschietto-expressive-forms-and-structural-forces" target="_blank" rel="noopener">Read on archdaily.com <span aria-hidden="true">↗</span></a>
+</article><article class="card" data-key="dc3c3cbbe5869e6f" data-pub="2026-12-03T02:00:00+00:00">
+  <a class="thumb" href="https://www.detail.de/en/220016/otherwise-a-blue-building-would-materialise-that-nobody-wanted-in-this-environment" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://vmn-detail.imgix.net/uploads/2026/11/det-2026-12-72-83-dok-hhf-architekten-tour-de-lours-in-biel-07-quer.png?auto=compress,format&q=50&w=600" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">Detail</span><span class="dot">·</span><time datetime="2026-12-03T02:00:00+00:00">Thu 04:00</time><span class="dot">·</span><span class="rt">4 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.detail.de/en/220016/otherwise-a-blue-building-would-materialise-that-nobody-wanted-in-this-environment" data-title="&quot;Otherwise a Blue Building Would Materialise That Nobody Wanted in This Environment.&quot;"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.detail.de/en/220016/otherwise-a-blue-building-would-materialise-that-nobody-wanted-in-this-environment" target="_blank" rel="noopener">&quot;Otherwise a Blue Building Would Materialise That Nobody Wanted in This Environment.&quot;</a></h3>
+  <p class="sum gl">Detail interviews Tilo Herlach of HFF Architects about densification and colourful facades. Projects range from 15 white terraced flats in a narrow Basel courtyard to 19-storey brick-red towers in Strasbourg&#x27;s Starlette district.</p>
+  <p class="why gl"><b>Why it matters</b> Thoughtful ideas on using colour to make dense new housing fit its context.</p>
+  <dl class="facts gl"><div><dt>Architect</dt><dd>HFF Architects</dd></div></dl>
+  <ul class="pts gl"><li>Landskronhof in Basel fits 15 terraced flats into an inner courtyard</li><li>Starlette towers in Strasbourg share a uniform brick-red colour</li><li>Tour de l&#x27;Ours in Biel aims to repair the urban fabric</li></ul>
+  <a class="more" href="https://www.detail.de/en/220016/otherwise-a-blue-building-would-materialise-that-nobody-wanted-in-this-environment" target="_blank" rel="noopener">Read on detail.de <span aria-hidden="true">↗</span></a>
+</article><article class="card" data-key="67af074e6006d19f" data-pub="2026-12-02T06:30:00+00:00">
+  <a class="thumb" href="https://www.archdaily.com/1189508/magnitude-earthquake-strikes-southern-mexico-as-seismic-activity-continues-along-the-pacific-ring-of-fire" target="_blank" rel="noopener" tabindex="-1"><img referrerpolicy="no-referrer" src="https://images.adsttc.com/media/images/6b0e/ab65/98bf/8f01/883a/2873/large_jpg/magnitude-earthquake-strikes-southern-mexico-as-seismic-activity-continues-along-the-pacific-ring-of-fire_3.jpg?1796123524" alt="" loading="lazy" width="900" height="600"></a>
+  <div class="meta"><span class="new" hidden>New</span><span class="src">ArchDaily</span><span class="dot">·</span><time datetime="2026-12-02T06:30:00+00:00">Wed 08:30</time><span class="dot">·</span><span class="rt">4 min read</span><button class="sh" type="button" aria-label="Share this article" data-url="https://www.archdaily.com/1189508/magnitude-earthquake-strikes-southern-mexico-as-seismic-activity-continues-along-the-pacific-ring-of-fire" data-title="6.8-Magnitude Earthquake Strikes Southern Mexico as Seismic Activity Continues Along the Pacific Ring of Fire"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button></div>
+  <h3><a href="https://www.archdaily.com/1189508/magnitude-earthquake-strikes-southern-mexico-as-seismic-activity-continues-along-the-pacific-ring-of-fire" target="_blank" rel="noopener">6.8-Magnitude Earthquake Strikes Southern Mexico as Seismic Activity Continues Along the Pacific Ring of Fire</a></h3>
+  <p class="sum gl">A magnitude 6.8 earthquake struck Chiapas in southern Mexico on 30 November, about 145 km deep, and was felt as far as Mexico City. There were no deaths, but schools, hospitals and churches reported cracks and non-structural damage.</p>
+  <p class="why gl"><b>Why it matters</b> Non-structural damage was widespread, a reminder to detail ceilings and glazing for seismic movement.</p>
+  
+  <ul class="pts gl"><li>1,157 people evacuated as a precaution</li><li>Non-structural damage in 14 schools, 13 public buildings and 5 hospitals</li><li>Fallen roof tiles and cracks in several churches</li></ul>
+  <a class="more" href="https://www.archdaily.com/1189508/magnitude-earthquake-strikes-southern-mexico-as-seismic-activity-continues-along-the-pacific-ring-of-fire" target="_blank" rel="noopener">Read on archdaily.com <span aria-hidden="true">↗</span></a>
+</article></div>
+</section>
+<section class="revit" id="revit-corner" aria-labelledby="revit-h">
+  <div class="rv-head"><h2 id="revit-h">Revit corner</h2></div>
+  <div class="rv-tip"><span class="tag">Tip of the day</span><h3>Flip while placing</h3><p class="gl">While placing doors, windows or furniture, press Spacebar to rotate or flip the element before you click.</p></div>
+</section>
+</div>
+<div id="past" hidden aria-live="polite"></div>
+</div>
+  <footer>
+    <p>Updated 08:13 Jerusalem time. Next edition tomorrow at 07:00.</p>
+    <p>Sources: ArchDaily · Detail · Dezeen · designboom</p>
+    <p class="credit">Summaries are written for this digest. Articles and photos belong to their publishers; follow the links to read them in full.</p>
+  </footer>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="sharemenu" role="menu" hidden><a id="shwa" role="menuitem" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button id="shcopy" role="menuitem" type="button">Copy link</button><input id="shfield" aria-label="Article link" readonly hidden style="margin:0 16px 14px;font:400 13px var(--mono);padding:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)"></div>
+<script type="application/json" id="data">{"today": "2026-12-03", "index": [{"date": "2026-12-03", "label": "Thu 3 Dec 2026"}, {"date": "2026-12-02", "label": "Wed 2 Dec 2026"}, {"date": "2026-12-01", "label": "Tue 1 Dec 2026"}, {"date": "2026-11-30", "label": "Mon 30 Nov 2026"}, {"date": "2026-11-29", "label": "Sun 29 Nov 2026"}, {"date": "2026-11-28", "label": "Sat 28 Nov 2026"}, {"date": "2026-11-27", "label": "Fri 27 Nov 2026"}, {"date": "2026-11-26", "label": "Thu 26 Nov 2026"}, {"date": "2026-11-25", "label": "Wed 25 Nov 2026"}, {"date": "2026-11-24", "label": "Tue 24 Nov 2026"}], "glossary": {"CLT": "Cross-laminated timber: solid wood panels made of board layers glued at right angles.", "glulam": "Glued laminated timber: beams made of lumber layers glued with the grain running the same way.", "mass timber": "Large engineered wood elements, such as CLT and glulam, used as the main structure.", "diagrid": "A triangulated grid of diagonal members that carries both gravity and wind loads.", "GFRC": "Glass-fibre-reinforced concrete: thin, light concrete panels reinforced with glass fibres, often used as cladding.", "BIM": "Building Information Modelling: designing in a shared 3D model that carries data about every element.", "LOD": "Level of Development: how detailed and reliable a BIM element is, on a scale from 100 to 500.", "muqarnas": "Honeycomb-like vaulting made of many small niches, used in Islamic architecture.", "stepwell": "A well reached by flights of steps, traditional in India and often a social gathering place.", "palafito": "A house on wooden stilts over water, typical of Chiloé in Chile.", "adaptive reuse": "Converting an existing building to a new use instead of demolishing it.", "dual-aspect": "A flat with windows on two different facades, giving cross-ventilation and more daylight.", "maisonette": "A flat on two levels with its own internal stair.", "embodied carbon": "Carbon emitted making, transporting and installing building materials, before the building is used.", "Passivhaus": "A strict energy standard for very airtight, well-insulated buildings that need little heating.", "curtain wall": "A non-load-bearing facade hung from the structure, usually glass in aluminium frames.", "brise-soleil": "Fins or louvres on a facade that shade windows from direct sun.", "cantilever": "A beam or slab supported at one end only, projecting without a column beneath.", "post-tensioned": "Concrete squeezed by steel tendons tightened after casting, allowing thinner slabs and longer spans.", "rammed earth": "Walls made by compacting damp soil in layers inside formwork.", "lightwell": "A shaft open to the sky that brings daylight down into the middle of a building.", "oculi": "Round openings in a wall, ceiling or dome.", "oculus": "A round opening in a wall, ceiling or dome.", "thermal mass": "A material's capacity to absorb and store heat, which evens out indoor temperature swings.", "air-source heat pumps": "Units that pull heat from outside air to warm a building, using electricity.", "heat pump": "A device that moves heat from air, ground or water into a building using electricity.", "PV": "Photovoltaics: solar panels that turn sunlight directly into electricity.", "photovoltaics": "Solar panels that turn sunlight directly into electricity.", "prefabricated": "Made in parts in a factory, then assembled on site.", "double-shelled": "A facade with two layers of glazing and an air gap that buffers heat, noise and wind.", "double-skin facade": "Two layers of glazing with an air gap that buffers heat, noise and wind.", "building envelope": "The roof, walls, windows and ground floor that separate inside from outside.", "retrofit": "Upgrading an existing building, often to cut its energy use.", "reinforced concrete": "Concrete with steel bars cast in to carry tension.", "structural ribs": "Repeated beams or arches that support a curved surface, like the ribs of a vault.", "load-bearing": "Carrying the weight of the building above, not only its own.", "formwork": "The temporary mould that holds wet concrete until it sets.", "triple-height": "A space whose ceiling rises through three storeys.", "natural ventilation": "Fresh air moved through a building by wind and temperature differences, without fans.", "amphitheatre": "An open-air venue with tiers of seats around a stage.", "thermal labyrinth": "An underground maze of concrete ducts that pre-cools or pre-warms incoming air using the ground's stable temperature.", "PCL": "Polycaprolactone: a biodegradable plastic that melts at about 60 °C.", "thermochromic": "Changing colour with temperature.", "melt-drawing": "Pulling heated plastic into fine strands that harden as they cool.", "parametric": "Design driven by rules and variables, so the form updates when the inputs change.", "council housing": "Homes for social rent owned and run by a UK local authority.", "social housing": "Homes let below market rent to people in housing need.", "WAF": "World Architecture Festival: an annual international architecture awards and conference.", "World Architecture Festival": "An annual international architecture awards and conference.", "RIBA": "Royal Institute of British Architects, the UK's professional body for architects.", "ARB": "Architects Registration Board: the UK body that decides who may use the title 'architect'.", "Art Nouveau": "A decorative style of about 1890 to 1910 built on flowing, natural forms.", "Johnston Sans": "The sans-serif typeface designed by Edward Johnston for the London Underground in 1916.", "Univers": "A sans-serif typeface family designed by Adrian Frutiger, released in 1957.", "deselected": "Archaeological finds judged not worth keeping in archives.", "forensic": "Using evidence-gathering methods, like those of a court case, to work out what happened.", "Forensic Architecture": "A research agency at Goldsmiths, University of London, that reconstructs contested events using architectural methods.", "Revit": "Autodesk's BIM software for architecture, structure and building services.", "Karuizawa": "A mountain resort town in Nagano, Japan, known for forest villas.", "impact panel": "An outer pane that shields a facade from wind-blown debris and impacts.", "PFI": "Private Finance Initiative: a private consortium finances, builds and often operates a public building under a long contract.", "cuprorivaite": "A calcium copper silicate, known as Egyptian blue, one of the oldest synthetic pigments.", "thermowood": "Wood heated to around 200°C without oxygen, making it more durable and stable without chemicals.", "yakisugi": "Japanese technique of charring the surface of timber to protect it from weather, insects and fire.", "chilled beam": "A ceiling unit that cools a room with cold water pipes, using natural convection instead of large air ducts.", "Miura fold": "A repeating parallelogram crease pattern that folds flat and opens in one motion, invented by Kōryō Miura.", "machiya": "A traditional Japanese timber townhouse, narrow at the street and deep at the back.", "hemp lime": "A bio-based building material of hemp shiv and lime binder, light and insulating, that stores carbon."}, "items": [{"key": "0a4002c04e1c95b3", "title": "Herzog & de Meuron completes bluff-informed Memphis Art Museum", "link": "https://www.dezeen.com/2026/12/02/herzog-de-meuron-the-memphis-art-museum-tennesseee/", "source": "Dezeen", "site": "dezeen.com", "group": "Architecture", "date": "2026-12-02T22:31:12+00:00", "summary": "Herzog & de Meuron has completed the new Memphis Art Museum on the Mississippi riverfront, clad in slim sandy brick. A wide base recreates the river's bluffs, with a gallery pavilion on top around a central courtyard.", "why": "A clear example of a big civic building built from a reading of local landscape.", "points": ["A trapezoidal base acts as a \"reconstituted bluff\" holding parking, storage and loading", "Galleries wrap the perimeter of the upper volume around a courtyard that drops to a communal stair", "Built on the former site of a parking garage and fire station; opens 6 December"], "facts": {"Architect": "Herzog & de Meuron", "Location": "Memphis, Tennessee, USA", "Material": "Brick"}}, {"key": "b861842f07cf7aa3", "title": "PLP Architecture's ship-inspired facade shapes NYK's new Tokyo headquarters", "link": "https://www.designboom.com/architecture/plp-architectures-maritime-inspired-facade-shapes-nyks-new-tokyo-headquarters/", "source": "designboom", "site": "designboom.com", "group": "Architecture", "date": "2026-12-02T19:10:39+00:00", "summary": "PLP Architecture designed the new 19-storey headquarters of shipping group NYK in Tokyo's Marunouchi, between Tokyo Station and the Imperial Palace. Its serrated \"Miyoshi\" facade, named after the Japanese word for a ship's bow, evokes vessels cutting through waves.", "why": "A neat case of turning a client's identity into a rigorous, modular facade system.", "points": ["9.6 m structural bays with glazing, full-height anodised aluminium fins and triangular panels", "At street level, a serrated stone soffit runs from lobby ceiling to exterior walls", "Stands on the site of NYK's first headquarters from 1923"], "facts": {"Architect": "PLP Architecture", "Location": "Tokyo, Japan", "Material": "Glass, anodised aluminium, stone"}}, {"key": "60707b723dd18b6d", "title": "Seoul Children's Grand Park Art Center / 1+A Architects", "link": "https://www.archdaily.com/1189543/seoul-childrens-grand-park-art-center-1-plus-a-architects", "source": "ArchDaily", "site": "archdaily.com", "group": "Architecture", "date": "2026-12-02T03:00:00+00:00", "summary": "1+A Architects turned a former animal theatre in Seoul Children's Grand Park into an art centre with a performance hall for children and families. The 2001 building was structurally sound but no longer fit changing views on animal welfare.", "why": "Adaptive reuse driven by changing values, not by a failing structure.", "points": ["Converts a 2,122 m² building constructed in 2001", "Centred on a performance hall for children and families", "Completed in 2026 in Gwangjin-gu, Seoul"], "facts": {"Architect": "1+A Architects", "Location": "Seoul, South Korea", "Year": "2026", "Size": "2,122 m²"}}, {"key": "ca88798b7872e240", "title": "Grimshaw expands biome-building legacy with Oman Botanic Garden", "link": "https://www.dezeen.com/2026/12/02/grimshaw-oman-botanic-gardens/", "source": "Dezeen", "site": "dezeen.com", "group": "Architecture", "date": "2026-12-02T11:30:00+00:00", "summary": "Grimshaw and Arup's Oman Botanic Garden recreates eight Omani habitats across 496 hectares at the foot of the Al Hajar Mountains. Two crescent-shaped biome greenhouses recall Grimshaw's Eden Project.", "why": "A huge landscape-led project where buildings serve conservation and biodiversity.", "points": ["Eight distinct Omani habitats over 496 hectares", "Showcases nearly 1,500 native plant species", "Opens officially on 10 December after more than 20 years in the making"], "facts": {"Architect": "Grimshaw with Arup", "Location": "Al Hajar Mountains, Oman", "Size": "496 hectares"}}, {"key": "c0e5c194143b7319", "title": "Bessenhof / VLOT architecten", "link": "https://www.archdaily.com/1187921/bessenhof-vlot-architecten", "source": "ArchDaily", "site": "archdaily.com", "group": "Architecture", "date": "2026-12-02T10:00:00+00:00", "summary": "VLOT architecten designed Bessenhof, 75 temporary timber homes in Leiden on the site of a former fire station, built for up to 15 years. About 150 Ukrainian refugees will live there first, before the homes pass to a local housing corporation.", "why": "A smart model for housing that serves an urgent need now and the wider shortage later.", "points": ["75 homes, about 3,500 m², completed in 2025", "Built with HDO groep after a 2024 municipal tender", "Designed for a lifespan of up to 15 years"], "facts": {"Architect": "VLOT architecten", "Location": "Leiden, Netherlands", "Year": "2025", "Size": "3,500 m²", "Material": "Wood"}}, {"key": "d31d3ca149958630", "title": "Fraganter Youth Hut / Imgang Architekten", "link": "https://www.archdaily.com/1013370/fraganter-youth-hut-imgang-architekten", "source": "ArchDaily", "site": "archdaily.com", "group": "Architecture", "date": "2026-12-02T11:00:00+00:00", "summary": "Imgang Architekten renovated and extended the Fraganter youth hut of the Austrian Alpine Club at about 1,800 metres in the Goldberg group. The hut hosts courses for children and teenagers, with a new single-storey addition.", "why": "A modest alpine project that shows care for community and remote construction.", "points": ["Renovation plus a new single-storey extension", "Located at about 1,800 m altitude", "About 555 m², completed in 2023"], "facts": {"Architect": "Imgang Architekten", "Location": "Flattach, Austria", "Year": "2023", "Size": "555 m²"}}, {"key": "11779b4c00115344", "title": "wind chimes, bone conduction robots and dozens more installations headline DESIGNART TOKYO", "link": "https://www.designboom.com/design/designart-tokyo-2026/", "source": "designboom", "site": "designboom.com", "group": "Design", "date": "2026-12-02T11:00:27+00:00", "summary": "DESIGNART TOKYO's 10th edition moved to Ginza and Yurakucho, taking over the decommissioned KK Line elevated expressway as a 4,000 m² open-air venue. Under the theme Resonance, it features wind chimes, kinetic works and sensory robots.", "why": "A great example of temporary reuse of urban infrastructure as public space.", "points": ["The former KK Line expressway becomes an exhibition trail called AUTOBAHN", "Wind chime installations hang under former tollgates", "Focus on material experiments and the value of imperfection"], "facts": {}}, {"key": "ffbbb328a09d4b09", "title": "electric blue punctuates ale estudio’s madrid apartment with two equal bedrooms", "link": "https://www.designboom.com/architecture/ale-estudio-casa-ricardos-madrid-apartment-twin-bedrooms/", "source": "designboom", "site": "designboom.com", "group": "Design", "date": "2026-12-02T14:56:39+00:00", "summary": "ALE ESTUDIO redesigned a 97 m² apartment in Madrid's Carabanchel with two equal bedrooms instead of a master and a spare room. Each room has its own desk, so the couple can share or separate as their routines change.", "why": "A fresh challenge to the usual bedroom hierarchy in housing plans.", "points": ["The original plan was rotated 90 degrees to link living spaces with the street", "The cooler inward room suits summer, the warmer street room suits winter", "Plywood wardrobes with a connecting door and electric blue accents"], "facts": {"Architect": "ALE ESTUDIO", "Location": "Madrid, Spain", "Size": "97 m²", "Material": "Plywood"}}, {"key": "5c600a682818af0c", "title": "Carlo Scarpa and Carlo Maschietto: Expressive Forms and Structural Forces", "link": "https://www.archdaily.com/1189622/carlo-scarpa-and-carlo-maschietto-expressive-forms-and-structural-forces", "source": "ArchDaily", "site": "archdaily.com", "group": "Structural", "date": "2026-12-02T09:30:00+00:00", "summary": "A new book examines the collaboration between Carlo Scarpa and structural engineer Carlo Maschietto. It shows how structural thinking and architectural imagination shaped Castelvecchio, Villa Ottolenghi, the Venezuelan Pavilion and the Brion Memorial.", "why": "A reminder that Scarpa's famous details rest on close teamwork with an engineer.", "points": ["Written jointly by an architect and an engineer", "Combines analysis, structural interpretation, rare drawings and photography", "Covers four key Scarpa works including the Brion Memorial"], "facts": {}}, {"key": "dc3c3cbbe5869e6f", "title": "\"Otherwise a Blue Building Would Materialise That Nobody Wanted in This Environment.\"", "link": "https://www.detail.de/en/220016/otherwise-a-blue-building-would-materialise-that-nobody-wanted-in-this-environment", "source": "Detail", "site": "detail.de", "group": "Structural", "date": "2026-12-03T02:00:00+00:00", "summary": "Detail interviews Tilo Herlach of HFF Architects about densification and colourful facades. Projects range from 15 white terraced flats in a narrow Basel courtyard to 19-storey brick-red towers in Strasbourg's Starlette district.", "why": "Thoughtful ideas on using colour to make dense new housing fit its context.", "points": ["Landskronhof in Basel fits 15 terraced flats into an inner courtyard", "Starlette towers in Strasbourg share a uniform brick-red colour", "Tour de l'Ours in Biel aims to repair the urban fabric"], "facts": {"Architect": "HFF Architects"}}, {"key": "67af074e6006d19f", "title": "6.8-Magnitude Earthquake Strikes Southern Mexico as Seismic Activity Continues Along the Pacific Ring of Fire", "link": "https://www.archdaily.com/1189508/magnitude-earthquake-strikes-southern-mexico-as-seismic-activity-continues-along-the-pacific-ring-of-fire", "source": "ArchDaily", "site": "archdaily.com", "group": "Structural", "date": "2026-12-02T06:30:00+00:00", "summary": "A magnitude 6.8 earthquake struck Chiapas in southern Mexico on 30 November, about 145 km deep, and was felt as far as Mexico City. There were no deaths, but schools, hospitals and churches reported cracks and non-structural damage.", "why": "Non-structural damage was widespread, a reminder to detail ceilings and glazing for seismic movement.", "points": ["1,157 people evacuated as a precaution", "Non-structural damage in 14 schools, 13 public buildings and 5 hospitals", "Fallen roof tiles and cracks in several churches"], "facts": {}}]}</script>
+<script>
+(function(){
+  var DATA={};try{DATA=JSON.parse(document.getElementById('data').textContent)}catch(e){}
+  var items={};(DATA.items||[]).forEach(function(i){items[i.key]=i});
+  var $=function(id){return document.getElementById(id)};
+  var todayBox=$('today'),pastBox=$('past'),sel=$('day'),back=$('backtoday');
+  var GROUPS=['Architecture','Design','Structural','Revit'],FACTS=['Architect','Location','Year','Size','Material'];
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function safeUrl(u){return typeof u==='string'&&u.indexOf('https://')===0?u:'#'}
+  function safeImg(u){return typeof u==='string'&&(u.indexOf('https://')===0||u.indexOf('data:image/')===0)?u:''}
+  var SHARE_SVG='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg>';
+  function pad(n){return (n<10?'0':'')+n}
+
+  /* ---------- glossary ---------- */
+  var G=DATA.glossary||{},gmap={},terms=Object.keys(G).sort(function(a,b){return b.length-a.length});
+  terms.forEach(function(t){gmap[t.toLowerCase()]=t});
+  var gre=terms.length?new RegExp('\\b('+terms.map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')(?:s|es)?\\b','gi'):null;
+  var tip=$('tip'),tipFor=null;
+  function glossify(root){
+    if(!gre)return;
+    root.querySelectorAll('.card, .revit, .rc').forEach(function(scope){
+      var used={};
+      scope.querySelectorAll('.gl').forEach(function(block){
+        var w=document.createTreeWalker(block,NodeFilter.SHOW_TEXT),nodes=[],n;
+        while((n=w.nextNode())){if(!(n.parentNode.closest&&n.parentNode.closest('.term,b,dt')))nodes.push(n)}
+        nodes.forEach(function(node){
+          var s=node.nodeValue,last=0,m,frag=null;gre.lastIndex=0;
+          while((m=gre.exec(s))){
+            var key=gmap[m[1].toLowerCase()];if(!key||used[key.toLowerCase()])continue;
+            var isAcr=key===key.toUpperCase();if(isAcr&&m[1]!==key)continue;
+            used[key.toLowerCase()]=1;frag=frag||document.createDocumentFragment();
+            frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+            var b=el('button','term',m[0]);b.type='button';b.setAttribute('data-term',key);b.setAttribute('aria-describedby','tip');frag.appendChild(b);
+            last=m.index+m[0].length;
+          }
+          if(frag){frag.appendChild(document.createTextNode(s.slice(last)));node.parentNode.replaceChild(frag,node)}
+        });
+      });
+    });
+  }
+  function showTip(btn){
+    var key=btn.getAttribute('data-term');tip.textContent='';tip.appendChild(el('b',null,key));tip.appendChild(document.createTextNode(G[key]||''));
+    tip.hidden=false;tipFor=btn;tipY=window.scrollY;
+    var r=btn.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,vw=document.documentElement.clientWidth;
+    var left=Math.min(Math.max(16,r.left),vw-16-w),top=r.bottom+8;
+    if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-8);
+    tip.style.left=left+'px';tip.style.top=top+'px';
+  }
+  function hideTip(){tip.hidden=true;tipFor=null}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('.term');
+    if(t){e.preventDefault();if(tipFor===t)hideTip();else showTip(t);return}
+    if(!tip.contains(e.target))hideTip();
+  });
+  document.addEventListener('pointerover',function(e){var t=e.pointerType==='mouse'&&e.target.closest&&e.target.closest('.term');if(t)showTip(t)});
+  document.addEventListener('pointerout',function(e){var t=e.pointerType==='mouse'&&e.target.closest&&e.target.closest('.term');if(t&&tipFor===t)hideTip()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideTip()});
+  var tipY=0;window.addEventListener('scroll',function(){if(Math.abs(window.scrollY-tipY)>60)hideTip()},{passive:true});
+  document.addEventListener('focusin',function(e){var t=e.target.closest&&e.target.closest('.term');if(t)showTip(t)});
+  document.addEventListener('focusout',function(e){if(e.target.closest&&e.target.closest('.term'))hideTip()});
+
+  /* ---------- share ---------- */
+  var menu=$('sharemenu'),wa=$('shwa'),cp=$('shcopy'),fld=$('shfield'),shFor=null;
+  function closeShare(){menu.hidden=true;fld.hidden=true;cp.textContent='Copy link';cp.classList.remove('done');if(shFor){shFor.setAttribute('aria-expanded','false');shFor=null}}
+  function openShare(btn){
+    var url=btn.getAttribute('data-url'),title=btn.getAttribute('data-title')||'';if(!url||url==='#')return;
+    closeShare();hideTip();shFor=btn;btn.setAttribute('aria-expanded','true');
+    wa.href='https://wa.me/?text='+encodeURIComponent(title+' '+url);menu.setAttribute('data-url',url);fld.value=url;
+    menu.hidden=false;shY=window.scrollY;
+    var r=btn.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight,vw=document.documentElement.clientWidth;
+    var left=Math.min(Math.max(16,r.right-w),vw-16-w),top=r.bottom+6;if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-6);
+    menu.style.left=left+'px';menu.style.top=top+'px';
+  }
+  cp.addEventListener('click',function(){
+    var url=menu.getAttribute('data-url');
+    function fallback(){fld.hidden=false;fld.focus();fld.select();cp.textContent='Select the link below to copy it'}
+    try{navigator.clipboard.writeText(url).then(function(){cp.textContent='Link copied';cp.classList.add('done');setTimeout(closeShare,1200)},fallback)}catch(e){fallback()}
+  });
+  wa.addEventListener('click',function(){setTimeout(closeShare,300)});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.sh,.sh-row');
+    if(b){e.preventDefault();if(shFor===b)closeShare();else openShare(b);return}
+    if(!menu.hidden&&!menu.contains(e.target))closeShare();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeShare()});
+  var shY=0;window.addEventListener('scroll',function(){if(!menu.hidden&&document.activeElement!==fld&&Math.abs(window.scrollY-shY)>60)closeShare()},{passive:true});
+
+  /* ---------- "new since your last visit" ---------- */
+  var lastVisit=null;
+  function markNew(root){
+    if(!lastVisit)return;
+    root.querySelectorAll('.card[data-pub]').forEach(function(c){
+      var p=Date.parse(c.getAttribute('data-pub'));var b=c.querySelector('.new');if(b)b.hidden=!(p>lastVisit);
+    });
+  }
+  function lsGet(){try{return localStorage.getItem('dad-last-visit')}catch(e){return null}}
+  function lsSet(v){try{localStorage.setItem('dad-last-visit',v)}catch(e){}}
+  function startVisit(prev,save){
+    var edition=Date.parse((DATA.today||'')+'T07:00:00+02:00');
+    lastVisit=prev?Date.parse(prev):(isNaN(edition)?Date.now()-864e5:edition-864e5);
+    markNew(document);
+    setTimeout(function(){save(new Date().toISOString())},4000);
+  }
+
+  /* ---------- archive ---------- */
+  function cardEl(a){
+    var c=el('article','card');c.setAttribute('data-key',a.key);c.setAttribute('data-pub',a.date||'');
+    var th=el('a','thumb');th.href=safeUrl(a.link);th.target='_blank';th.rel='noopener';th.tabIndex=-1;
+    if(safeImg(a.image)){var im=el('img');im.referrerPolicy='no-referrer';im.src=a.image;im.alt='';im.loading='lazy';im.width=900;im.height=600;th.appendChild(im)}else th.appendChild(el('div','noimg'));
+    c.appendChild(th);
+    var m=el('div','meta'),nw=el('span','new','New');nw.hidden=true;m.appendChild(nw);m.appendChild(el('span','src',a.source||''));
+    m.appendChild(el('span','dot','·'));var tm=el('time',null,a.when||'');tm.setAttribute('datetime',a.date||'');m.appendChild(tm);
+    if(a.read){m.appendChild(el('span','dot','·'));m.appendChild(el('span','rt',a.read+' min read'))}
+    var sh=el('button','sh');sh.type='button';sh.setAttribute('aria-label','Share this article');sh.setAttribute('data-url',safeUrl(a.link));sh.setAttribute('data-title',a.title||'');
+    sh.innerHTML=SHARE_SVG;m.appendChild(sh);
+    c.appendChild(m);
+    var h=el('h3'),ha=el('a',null,a.title||'');ha.href=safeUrl(a.link);ha.target='_blank';ha.rel='noopener';h.appendChild(ha);c.appendChild(h);
+    c.appendChild(el('p','sum gl',a.summary||''));
+    if(a.why){var w=el('p','why gl');w.appendChild(el('b',null,'Why it matters'));w.appendChild(document.createTextNode(' '+a.why));c.appendChild(w)}
+    var f=a.facts||{},keys=FACTS.filter(function(k){return f[k]});
+    if(keys.length){var dl=el('dl','facts gl');keys.forEach(function(k){var d=el('div');d.appendChild(el('dt',null,k));d.appendChild(el('dd',null,String(f[k])));dl.appendChild(d)});c.appendChild(dl)}
+    if(Array.isArray(a.points)&&a.points.length){var ul=el('ul','pts gl');a.points.forEach(function(p){ul.appendChild(el('li',null,String(p)))});c.appendChild(ul)}
+    var mo=el('a','more','Read on '+(a.site||a.source||'source')+' ↗');mo.href=safeUrl(a.link);mo.target='_blank';mo.rel='noopener';c.appendChild(mo);
+    return c;
+  }
+  function renderPast(ed){
+    pastBox.textContent='';
+    pastBox.appendChild(el('p','banner','You are reading an earlier edition: '+(ed.label||ed.date)+'.'));
+    var srcs={},mins=0;
+    GROUPS.forEach(function(g){
+      var its=(ed.items||[]).filter(function(a){return a.group===g});if(!its.length)return;
+      var s=el('section','group'),hd=el('header','ghead');hd.appendChild(el('h2',null,g));hd.appendChild(el('span','count',pad(its.length)));s.appendChild(hd);
+      var grid=el('div','grid');its.forEach(function(a){items[a.key]=a;srcs[a.source]=1;mins+=a.read||0;grid.appendChild(cardEl(a))});s.appendChild(grid);pastBox.appendChild(s);
+    });
+    if(ed.revit){var r=ed.revit,rs=el('section','revit'),rh=el('div','rv-head');rh.appendChild(el('h2',null,'Revit corner'));rs.appendChild(rh);
+      var art=r.article;
+      if(art&&safeUrl(art.link)!=='#'){var ra=el('article','rv-art'),rm=el('div','meta');rm.appendChild(el('span','src',art.source||''));ra.appendChild(rm);
+        var rh3=el('h3'),rl=el('a',null,art.title||'');rl.href=art.link;rl.target='_blank';rl.rel='noopener';rh3.appendChild(rl);ra.appendChild(rh3);
+        ra.appendChild(el('p','gl',art.summary||''));var rmo=el('a','more','Read the article ↗');rmo.href=art.link;rmo.target='_blank';rmo.rel='noopener';ra.appendChild(rmo);rs.appendChild(ra)}
+      var tp=r.tip||(r.title?r:null);
+      if(tp){var td=el('div','rv-tip');td.appendChild(el('span','tag','Tip of the day'));td.appendChild(el('h3',null,tp.title||''));td.appendChild(el('p','gl',tp.text||''));rs.appendChild(td)}
+      pastBox.appendChild(rs)}
+    $('datelabel').textContent=ed.label||ed.date;$('blkcount').textContent=pad((ed.items||[]).length);$('blksrc').textContent=pad(Object.keys(srcs).length);$('blkread').textContent='~'+mins+' min';
+    var d=ed.date.split('-');$('blksheet').textContent=d[2]+'.'+d[1]+'.'+d[0].slice(2);
+    glossify(pastBox);markNew(pastBox);
+  }
+  var saved0={date:$('datelabel').textContent,count:$('blkcount').textContent,src:$('blksrc').textContent,read:$('blkread').textContent,sheet:$('blksheet').textContent};
+  function showToday(){
+    pastBox.hidden=true;pastBox.textContent='';todayBox.hidden=false;back.hidden=true;sel.value=DATA.today;
+    $('datelabel').textContent=saved0.date;$('blkcount').textContent=saved0.count;$('blksrc').textContent=saved0.src;$('blkread').textContent=saved0.read;$('blksheet').textContent=saved0.sheet;
+  }
+  (DATA.index||[]).forEach(function(d){if(d.date===DATA.today)return;var o=el('option',null,d.label);o.value=d.date;sel.appendChild(o)});
+  if(sel.options.length<2){sel.disabled=true;sel.title='Earlier editions will appear here from tomorrow.'}
+  sel.addEventListener('change',function(){
+    var v=sel.value;hideTip();if(v===DATA.today){showToday();return}
+    todayBox.hidden=true;pastBox.hidden=false;back.hidden=false;pastBox.textContent='';pastBox.appendChild(el('p','banner','Loading the edition…'));
+    fetch('archive/'+encodeURIComponent(v)+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(ed){if(sel.value===v)renderPast(ed)})
+      .catch(function(){pastBox.textContent='';pastBox.appendChild(el('p','banner','That edition could not be loaded. Try again, or go back to today.'))});
+  });
+  back.addEventListener('click',function(){showToday();window.scrollTo(0,0)});
+
+  glossify(todayBox);
+  startVisit(lsGet(),lsSet);
+})();
+</script>
+
+</body>
+</html>
