@@ -130,6 +130,7 @@ body.lbopen{overflow:hidden}
 .revit h3 a{text-decoration:none}
 .revit h3 a:hover{text-decoration:underline;text-underline-offset:3px}
 .rv-art{display:flex;flex-direction:column;gap:8px}
+.rv-art+.rv-art{border-top:1px solid var(--fg);padding-top:14px;margin-top:6px}
 .rv-tip{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .revit p{margin:0;max-width:66ch}
 .recap{display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
@@ -302,13 +303,18 @@ body{margin:0}
 </section>
 <section class="revit" id="revit-corner" aria-labelledby="revit-h">
   <div class="rv-head"><h2 id="revit-h">Revit corner</h2></div>
-  <div class="rv-tip"><span class="tag">Tip of the day</span><h3>Copy by dragging</h3><p class="gl">Hold Ctrl while you drag a selected element to drop a copy instead of moving the original.</p></div>
+  <article class="rv-art">
+    <div class="meta"><span class="src">Autodesk AEC blog</span><span class="dot">·</span><span>Wed 25 Nov</span></div>
+    <h3><a href="https://www.autodesk.com/blogs/aec/2026/11/25/prompt-to-practice-what-autodesk-assistant-in-revit-does-well-today-and-how-to-check-its-work/" target="_blank" rel="noopener">Prompt to Practice: What Autodesk Assistant in Revit Does Well Today and How to Check Its Work</a></h3>
+    <p class="gl">Autodesk Assistant, now generally available in Revit 2027 and later, handles how-to help, questions about the model and model changes such as editing parameters, views, schedules and sheets. The post gives a four-part prompt formula (action, object, scope, outcome) and explains how to check its work: it asks before big changes, labels AI edits in the Undo menu and logs each run in the Revit journal.</p>
+    <a class="more" href="https://www.autodesk.com/blogs/aec/2026/11/25/prompt-to-practice-what-autodesk-assistant-in-revit-does-well-today-and-how-to-check-its-work/" target="_blank" rel="noopener">Read the article <span aria-hidden="true">↗</span></a>
+  </article><div class="rv-tip"><span class="tag">Tip of the day</span><h3>Copy by dragging</h3><p class="gl">Hold Ctrl while you drag a selected element to drop a copy instead of moving the original.</p></div>
 </section>
 </div>
 <div id="past" hidden aria-live="polite"></div>
 </div>
   <footer>
-    <p>Updated 12:43 Jerusalem time. Next edition tomorrow at 07:00.</p>
+    <p>Updated 15:09 Jerusalem time. Next edition tomorrow at 07:00.</p>
     <p>Sources: AEC Magazine · ArchDaily · Dezeen · designboom</p>
     <p class="credit">Summaries are written for this digest. Articles and photos belong to their publishers; follow the links to read them in full.</p>
   </footer>
