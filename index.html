@@ -53,6 +53,18 @@ nav a:hover{color:var(--accent)}
 .car:hover .cv,.cv:focus-visible{opacity:1}
 @media (hover:none){.cv{display:none}}
 .ctr{position:absolute;right:10px;bottom:10px;padding:5px 8px;border-radius:12px;background:rgba(31,27,22,.62);color:#FBF8F1;font:400 11px/1 var(--mono);letter-spacing:.04em;font-variant-numeric:tabular-nums;pointer-events:none}
+.car img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(24,21,17,.96);display:flex}
+.lb[hidden]{display:none}
+.lb .track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:none}
+.lb .track::-webkit-scrollbar{display:none}
+.lb img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;display:block;scroll-snap-align:center;scroll-snap-stop:always;padding:56px 12px;box-sizing:border-box;cursor:default}
+.lb .cv{opacity:1;width:44px;height:44px;font-size:26px}
+.lb .cv.prev{left:16px}.lb .cv.next{right:16px}
+.lb .ctr{right:auto;left:50%;transform:translateX(-50%);bottom:16px;font-size:12px}
+.lbx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,248,241,.92);color:#1F1B16;font:400 26px/1 var(--body);display:flex;align-items:center;justify-content:center;padding:0 0 2px;cursor:pointer}
+.lbx:focus-visible,.lb .cv:focus-visible{outline:2px solid #FBF8F1;outline-offset:2px}
+body.lbopen{overflow:hidden}
 .meta{display:flex;gap:6px;font:400 12px/1 var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-top:4px}
 .meta .src{color:var(--accent);font-weight:500}
 .card h3{font:600 19px/1.28 var(--display);margin:0;letter-spacing:-.005em;text-wrap:balance}
@@ -308,7 +320,7 @@ body{margin:0}
 <div id="past" hidden aria-live="polite"></div>
 </div>
   <footer>
-    <p>Updated 12:12 Jerusalem time. Next edition tomorrow at 07:00.</p>
+    <p>Updated 12:16 Jerusalem time. Next edition tomorrow at 07:00.</p>
     <p>Sources: AEC Magazine · ArchDaily · Dezeen · designboom</p>
     <p class="credit">Summaries are written for this digest. Articles and photos belong to their publishers; follow the links to read them in full.</p>
   </footer>
@@ -449,6 +461,36 @@ body{margin:0}
     var t=e.target;if(!t.classList||!t.classList.contains('track'))return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();t.scrollBy({left:(e.key==='ArrowRight'?1:-1)*t.clientWidth,behavior:RM?'auto':'smooth'})}
   });
+  /* enlarged photo view: tap a photo, swipe or use arrows, X or Esc closes */
+  var lb=null,lbFrom=null;
+  function lbClose(){if(!lb||lb.hidden)return;lb.hidden=true;document.body.classList.remove('lbopen');lb.querySelector('.track').innerHTML='';if(lbFrom&&lbFrom.focus)lbFrom.focus();lbFrom=null}
+  function lbOpen(car,idx){
+    if(!lb){
+      lb=el('div','lb');lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Article photos');
+      var t=el('div','track');t.tabIndex=0;lb.appendChild(t);
+      var pv=el('button','cv prev','‹');pv.type='button';pv.setAttribute('aria-label','Previous photo');
+      var nx=el('button','cv next','›');nx.type='button';nx.setAttribute('aria-label','Next photo');
+      var ct=el('span','ctr');ct.setAttribute('aria-hidden','true');
+      var x=el('button','lbx','×');x.type='button';x.setAttribute('aria-label','Close');x.addEventListener('click',lbClose);
+      lb.appendChild(pv);lb.appendChild(nx);lb.appendChild(ct);lb.appendChild(x);document.body.appendChild(lb);
+    }
+    var imgs=car.querySelectorAll('.track img'),n=imgs.length,tr=lb.querySelector('.track');tr.innerHTML='';
+    Array.prototype.forEach.call(imgs,function(s){var im=el('img');im.src=s.getAttribute('src');im.alt='';if(s.referrerPolicy)im.referrerPolicy=s.referrerPolicy;tr.appendChild(im)});
+    lb.setAttribute('data-n',n);lb.querySelector('.cv.prev').style.display=n>1?'':'none';lb.querySelector('.cv.next').style.display=n>1?'':'none';lb.querySelector('.ctr').style.display=n>1?'':'none';
+    lbFrom=document.activeElement;lb.hidden=false;document.body.classList.add('lbopen');
+    tr.scrollLeft=idx*tr.clientWidth;carSync(tr);lb.querySelector('.lbx').focus();
+  }
+  document.addEventListener('click',function(e){
+    var im=e.target.closest&&e.target.closest('.car .track img');if(!im)return;
+    var car=im.closest('.car'),all=Array.prototype.slice.call(car.querySelectorAll('.track img'));lbOpen(car,Math.max(0,all.indexOf(im)));
+  });
+  document.addEventListener('keydown',function(e){
+    if(!lb||lb.hidden)return;var tr=lb.querySelector('.track');
+    if(e.key==='Escape'){e.preventDefault();lbClose()}
+    else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(e.target===tr)return;e.preventDefault();tr.scrollBy({left:(e.key==='ArrowRight'?1:-1)*tr.clientWidth,behavior:RM?'auto':'smooth'})}
+    else if(e.key==='Tab'){var f=Array.prototype.filter.call(lb.querySelectorAll('button,.track'),function(b){return b.offsetParent!==null});var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
+  });
+  window.addEventListener('resize',function(){if(lb&&!lb.hidden){var tr=lb.querySelector('.track'),i=(lb.querySelector('.ctr').textContent.split('/')[0]|0)-1;tr.scrollLeft=Math.max(0,i)*tr.clientWidth}});
   function cardEl(a){
     var c=el('article','card');c.setAttribute('data-key',a.key);c.setAttribute('data-pub',a.date||'');
     c.appendChild(carEl(Array.isArray(a.images)&&a.images.length?a.images:(a.image?[{s:a.image,f:0}]:[])));
